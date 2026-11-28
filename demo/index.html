@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fil rouge DSFR – IGN · Démo des tokens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <!-- Le seul fichier de style du design system : généré depuis Figma -->
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Cette page n'utilise QUE des variables issues de tokens.css */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-family), Arial, sans-serif;
+      background: var(--background-default);
+      color: var(--text-default);
+      transition: background var(--duration-standard) var(--easing-standard),
+                  color var(--duration-standard) var(--easing-standard);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: var(--spacing-4w) var(--spacing-3w); }
+    h1 { font-size: var(--title-size); line-height: var(--title-line-height); margin: 0 0 var(--spacing-1v); }
+    .intro { font-size: var(--body-size); line-height: var(--body-line-height); margin: 0 0 var(--spacing-3w); }
+
+    /* Panneau de contrôle des modes */
+    .controls { display: flex; flex-wrap: wrap; gap: var(--spacing-2w); margin-bottom: var(--spacing-4w); }
+    .control { display: flex; flex-direction: column; gap: var(--spacing-1v); font-size: 14px; }
+    .control span { font-weight: 700; }
+    .segmented { display: inline-flex; border: 1px solid var(--border-default); border-radius: var(--radius-sm); overflow: hidden; }
+    .segmented button {
+      font: inherit; border: 0; padding: var(--spacing-1v) var(--spacing-2w); cursor: pointer;
+      background: var(--background-alt); color: var(--text-default);
+    }
+    .segmented button[aria-pressed="true"] { background: var(--background-action-high); color: var(--text-inverted); }
+
+    /* Le composant Card, fidèle à Figma */
+    .card {
+      width: 290px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: var(--gap-stack);
+      padding: var(--padding-card);
+      background: var(--background-alt);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+    }
+    .card.enter { animation: enter var(--duration-standard) var(--easing-enter) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .card h2 { font-size: var(--title-size); line-height: var(--title-line-height); font-weight: 700; margin: 0; }
+    .card p { font-size: var(--body-size); line-height: var(--body-line-height); margin: 0; }
+
+    /* Le composant Bouton */
+    .button {
+      font: inherit; font-size: var(--body-size); line-height: var(--body-line-height);
+      padding: var(--padding-button-y) var(--padding-button-x);
+      background: var(--background-action-high); color: var(--text-inverted);
+      border: 0; border-radius: var(--radius-sm); cursor: pointer;
+      transition: opacity var(--duration-fast) var(--easing-standard);
+    }
+    .button:hover { opacity: .9; }
+    .button:focus-visible { outline: 2px solid var(--text-action); outline-offset: 2px; }
+
+    .stage { display: flex; gap: var(--spacing-3w); align-items: flex-start; flex-wrap: wrap; }
+    [data-viewport="mobile"] .stage { max-width: 390px; }
+    code { font-size: 13px; }
+    .vars { font-size: 13px; line-height: 1.6; margin-top: var(--spacing-4w); color: var(--text-default); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fil rouge DSFR – IGN</h1>
+    <p class="intro">Démo des tokens exportés de Figma et transformés en variables CSS par Style Dictionary.
+      Changez de mode : le composant suit, exactement comme dans Figma.</p>
+
+    <div class="controls">
+      <div class="control"><span>Sémantiques</span>
+        <div class="segmented" data-attr="data-theme">
+          <button aria-pressed="true" data-value="">Clair</button>
+          <button aria-pressed="false" data-value="dark">Sombre</button>
+        </div>
+      </div>
+      <div class="control"><span>Densité</span>
+        <div class="segmented" data-attr="data-density">
+          <button aria-pressed="true" data-value="">Confortable</button>
+          <button aria-pressed="false" data-value="compact">Compact</button>
+        </div>
+      </div>
+      <div class="control"><span>Typographie</span>
+        <div class="segmented" data-attr="data-viewport">
+          <button aria-pressed="true" data-value="">Desktop</button>
+          <button aria-pressed="false" data-value="mobile">Mobile</button>
+        </div>
+      </div>
+      <div class="control"><span>Motion</span>
+        <div class="segmented"><button aria-pressed="false" id="replay">Rejouer l’animation</button></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <article class="card enter" id="card">
+        <h2>Titre de la carte</h2>
+        <p>Description courte de la carte</p>
+        <button class="button" type="button">Valider</button>
+      </article>
+    </div>
+
+    <p class="vars">Variables utilisées par la card : <code>--background-alt</code>, <code>--border-default</code>,
+      <code>--padding-card</code>, <code>--gap-stack</code>, <code>--radius-sm</code>, <code>--title-size</code>,
+      <code>--body-size</code>, <code>--duration-standard</code>, <code>--easing-enter</code>.</p>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.querySelectorAll('.segmented[data-attr]').forEach((group) => {
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const attr = group.dataset.attr;
+        if (btn.dataset.value) root.setAttribute(attr, btn.dataset.value);
+        else root.removeAttribute(attr);
+      });
+    });
+    document.getElementById('replay').addEventListener('click', () => {
+      const card = document.getElementById('card');
+      card.classList.remove('enter');
+      void card.offsetWidth;
+      card.classList.add('enter');
+    });
+  </script>
+</body>
+</html>

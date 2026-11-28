@@ -1,0 +1,98 @@
+{
+  "duration": {
+    "instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "Survol, case à cocher, interrupteur",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:17",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Bouton, infobulle, petit élément",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:18",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "standard": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Card, panneau, menu qui s'ouvre",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:19",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "$description": "Grande zone, transition de page, panneau de calques",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:20",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
+  "easing": {
+    "enter": {
+      "$type": "easing",
+      "$value": "ease-out",
+      "$description": "Ce qui apparaît à l'écran",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:22",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "exit": {
+      "$type": "easing",
+      "$value": "ease-in",
+      "$description": "Ce qui disparaît",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:23",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "standard": {
+      "$type": "easing",
+      "$value": "ease-in-out",
+      "$description": "Ce qui se déplace",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:44:25",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Standard"
+  }
+}

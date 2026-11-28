@@ -1,0 +1,14 @@
+{
+  "name": "fil-rouge-dsfr-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tokens du fil rouge DSFR – IGN : des variables Figma aux variables CSS avec Style Dictionary",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "npx --yes serve dist"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.4.0"
+  }
+}

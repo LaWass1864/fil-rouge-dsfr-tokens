@@ -1,0 +1,15 @@
+{
+  "$comment": "Associe chaque export Figma (dossier/fichier) à un sélecteur CSS. Le dossier = la collection, le fichier = le mode.",
+  "primitives": "Primitives",
+  "collections": [
+    { "dir": "Primitives",  "mode": "Mode 1",      "selector": ":root" },
+    { "dir": "Semantiques", "mode": "Clair",       "selector": ":root" },
+    { "dir": "Densite",     "mode": "Confortable", "selector": ":root" },
+    { "dir": "Typographie", "mode": "Desktop",     "selector": ":root" },
+    { "dir": "Motion",      "mode": "Standard",    "selector": ":root" },
+
+    { "dir": "Semantiques", "mode": "Sombre",  "selector": "[data-theme=\"dark\"]" },
+    { "dir": "Densite",     "mode": "Compact", "selector": "[data-density=\"compact\"]" },
+    { "dir": "Typographie", "mode": "Mobile",  "selector": "[data-viewport=\"mobile\"]", "media": "(max-width: 768px)" }
+  ]
+}

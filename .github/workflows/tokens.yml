@@ -1,0 +1,64 @@
+name: Tokens → CSS
+
+# À chaque modification des tokens, on régénère le CSS et on met à jour la démo.
+on:
+  push:
+    branches: [main]
+    paths: ['tokens/**', 'tokens.config.json', 'build.mjs', 'demo/**', '.github/workflows/tokens.yml']
+  pull_request:
+    paths: ['tokens/**', 'tokens.config.json', 'build.mjs', 'demo/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer Style Dictionary
+        run: npm install
+
+      - name: Générer les variables CSS
+        run: npm run build
+
+      - name: Afficher le CSS généré
+        run: cat dist/tokens.css
+
+      # Sur une pull request : on vérifie seulement que la génération fonctionne
+      # et on garde le CSS en pièce jointe pour la relecture.
+      - name: Joindre le CSS à l’exécution
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokens-css
+          path: dist/tokens.css
+
+      - name: Préparer la publication GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier la démo
+        id: deployment
+        uses: actions/deploy-pages@v4

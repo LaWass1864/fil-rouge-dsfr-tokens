@@ -1,0 +1,73 @@
+{
+  "padding": {
+    "button-x": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:21:18",
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:df174cd5862702cddb8f27d4b90a54789e9f4e72/-1:-1",
+          "targetVariableName": "spacing/3v",
+          "targetVariableSetId": "VariableCollectionId:df74544a9b8b80d2fce746c2db2c38818413194e/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "button-y": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:21:19",
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:8c2a8fbfccbc43a92d66556d5f47b63197de01b4/-1:-1",
+          "targetVariableName": "spacing/1v",
+          "targetVariableSetId": "VariableCollectionId:df74544a9b8b80d2fce746c2db2c38818413194e/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "card": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:21:20",
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:63c54bd3a305c0dc7ee9f1755fb2711e49f996c7/-1:-1",
+          "targetVariableName": "spacing/2w",
+          "targetVariableSetId": "VariableCollectionId:df74544a9b8b80d2fce746c2db2c38818413194e/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    }
+  },
+  "gap": {
+    "stack": {
+      "$type": "number",
+      "$value": 8,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:21:21",
+        "com.figma.scopes": [
+          "GAP"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:299bc9dfe67ab429519707243d172693167b40eb/-1:-1",
+          "targetVariableName": "spacing/2v",
+          "targetVariableSetId": "VariableCollectionId:df74544a9b8b80d2fce746c2db2c38818413194e/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Compact"
+  }
+}
