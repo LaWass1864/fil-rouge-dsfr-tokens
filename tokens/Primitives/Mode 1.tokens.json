@@ -53,12 +53,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0941176488995552,
-          0.4588235318660736,
-          0.23529411852359772
+          0,
+          0,
+          0.5686274766921997
         ],
         "alpha": 1,
-        "hex": "#18753C"
+        "hex": "#000091"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:10:5"
