@@ -6,9 +6,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const TOKENS_DIR = path.join(ROOT, 'tokens');
 const TMP_DIR = path.join(ROOT, '.tokens-normalized');
 const DIST_DIR = path.join(ROOT, 'dist');
