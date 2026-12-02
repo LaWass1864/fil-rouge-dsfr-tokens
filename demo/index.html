@@ -40,21 +40,21 @@
       width: 290px;
       display: flex; flex-direction: column; align-items: flex-start;
       gap: var(--gap-stack);
-      padding: var(--padding-card);
-      background: var(--background-alt);
+      padding: 20px;
+      background: #f6f6f6;
       border: 1px solid var(--border-default);
-      border-radius: var(--radius-sm);
+     
     }
     .card.enter { animation: enter var(--duration-standard) var(--easing-enter) both; }
     @keyframes enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
     .card h2 { font-size: var(--title-size); line-height: var(--title-line-height); font-weight: 700; margin: 0; }
-    .card p { font-size: var(--body-size); line-height: var(--body-line-height); margin: 0; }
+    .card p { font-size: 14px; line-height: var(--body-line-height); margin: 0; }
 
     /* Le composant Bouton */
     .button {
       font: inherit; font-size: var(--body-size); line-height: var(--body-line-height);
       padding: var(--padding-button-y) var(--padding-button-x);
-      background: var(--background-action-high); color: var(--text-inverted);
+      background: #000091; color: var(--text-inverted);
       border: 0; border-radius: var(--radius-sm); cursor: pointer;
       transition: opacity var(--duration-fast) var(--easing-standard);
     }
