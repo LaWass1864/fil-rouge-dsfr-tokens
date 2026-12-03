@@ -12,7 +12,7 @@
     },
     "line-height": {
       "$type": "number",
-      "$value": 36,
+      "$value": 136,
       "$extensions": {
         "com.figma.variableId": "VariableID:27:4",
         "com.figma.scopes": [
